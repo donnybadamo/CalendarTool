@@ -1,0 +1,94 @@
+# Calendar Sync Tool Configuration
+# Copy this file to config.yaml and fill in your details
+
+# General Settings
+general:
+  # User's primary timezone
+  timezone: "America/New_York"
+
+  # Sync interval in minutes
+  sync_interval: 10
+
+  # Block event title (what to show on blocked calendars)
+  block_title: "Busy"
+
+  # Whether to preserve original event titles (set to true to copy titles instead of "Busy")
+  preserve_titles: false
+
+  # Maximum number of days to sync (past and future)
+  sync_days_past: 7
+  sync_days_future: 90
+
+  # Database file path
+  database_path: "calendar_sync.db"
+
+  # Log file path
+  log_path: "logs/sync.log"
+
+# Google Calendars
+google_calendars:
+  - name: "Personal Gmail"
+    calendar_id: "primary"  # Use "primary" for main calendar or specific calendar ID
+    credentials_file: "credentials/google_personal.json"
+    token_file: "tokens/google_personal_token.json"
+    enabled: true
+
+  - name: "AILENZ Work Gmail"
+    calendar_id: "primary"  # Or specific calendar ID like "abc123@group.calendar.google.com"
+    credentials_file: "credentials/google_ailenz.json"
+    token_file: "tokens/google_ailenz_token.json"
+    enabled: true
+
+# Microsoft Calendars (Outlook/Office 365)
+microsoft_calendars:
+  - name: "Velocity Advisors"
+    # Get these from Azure AD app registration
+    client_id: "YOUR_AZURE_APP_CLIENT_ID"
+    tenant_id: "YOUR_AZURE_TENANT_ID"  # or "common" for multi-tenant
+    client_secret: "YOUR_AZURE_APP_CLIENT_SECRET"  # Optional, for confidential client
+    token_file: "tokens/ms_velocity_token.json"
+    user_email: "your.email@velocityadvisors.com"
+    enabled: true
+
+  - name: "Mars"
+    client_id: "YOUR_AZURE_APP_CLIENT_ID"
+    tenant_id: "YOUR_AZURE_TENANT_ID"
+    client_secret: "YOUR_AZURE_APP_CLIENT_SECRET"
+    token_file: "tokens/ms_mars_token.json"
+    user_email: "your.email@mars.com"
+    enabled: true
+
+  - name: "Met Museum"
+    client_id: "YOUR_AZURE_APP_CLIENT_ID"
+    tenant_id: "YOUR_AZURE_TENANT_ID"
+    client_secret: "YOUR_AZURE_APP_CLIENT_SECRET"
+    token_file: "tokens/ms_met_token.json"
+    user_email: "your.email@metmuseum.org"
+    enabled: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  max_file_size_mb: 10
+  backup_count: 5
+
+# Error Handling
+error_handling:
+  # Retry settings for API rate limits
+  max_retries: 5
+  initial_retry_delay: 1  # seconds
+  max_retry_delay: 60     # seconds
+
+  # Alert if calendar hasn't synced in this many minutes
+  stale_sync_alert_minutes: 30
+
+# Sync Behavior
+sync:
+  # Tag added to blocking events (in description)
+  block_tag: "[AUTO-BLOCK]"
+
+  # Whether to sync recurring events
+  sync_recurring: true
+
+  # Dry run mode - preview changes without making them
+  dry_run: false
